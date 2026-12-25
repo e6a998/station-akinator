@@ -1,0 +1,179 @@
+{
+ "regions": [
+  {
+   "region": "北海道・東北",
+   "slug": "hokkaido-tohoku",
+   "segments": 1448,
+   "bytes": 305479,
+   "gzipBytes": 47256
+  },
+  {
+   "region": "関東",
+   "slug": "kanto",
+   "segments": 2440,
+   "bytes": 453290,
+   "gzipBytes": 74470
+  },
+  {
+   "region": "中部",
+   "slug": "chubu",
+   "segments": 1896,
+   "bytes": 374137,
+   "gzipBytes": 61104
+  },
+  {
+   "region": "近畿",
+   "slug": "kinki",
+   "segments": 1812,
+   "bytes": 358166,
+   "gzipBytes": 60130
+  },
+  {
+   "region": "中国・四国",
+   "slug": "chugoku-shikoku",
+   "segments": 1416,
+   "bytes": 283882,
+   "gzipBytes": 42010
+  },
+  {
+   "region": "九州・沖縄",
+   "slug": "kyushu-okinawa",
+   "segments": 1123,
+   "bytes": 224698,
+   "gzipBytes": 35902
+  }
+ ],
+ "totalSegments": 10100,
+ "stats": {
+  "matched_sk": 1919,
+  "added_sk_only": 56,
+  "duplicate_pair_segments": 1123,
+  "ambiguous_transfer_segments": 135,
+  "removed_segments": 2,
+  "transfer_recomputed_stations": 16250,
+  "line_attrs_filled": {
+   "ic_card": 9525,
+   "electrified": 8069,
+   "single_track": 8110,
+   "line_color_family": 6657
+  },
+  "spatial_filled": {
+   "river": 7872,
+   "tunnel": 7870,
+   "level_crossing": 8123,
+   "parallel": 8123
+  },
+  "local_direct_filled": 45188,
+  "branch_transfer_flipped": 98,
+  "branch_stations": 592,
+  "generic_attrs_filled": 7067,
+  "subway_river_lc": {
+   "river_none_to_false": 184,
+   "lc_true_to_false": 4,
+   "river_true_to_false": 32
+  },
+  "fill_unknown": {
+   "recent_opening_true": 167,
+   "underground": {
+    "filled_false": 15354,
+    "exceptions": 203
+   },
+   "seaside": {
+    "whitelist_segments": 490,
+    "boundary_ambiguity": 214,
+    "coastline_cache": true
+   },
+   "stopping": {
+    "a_filled": 7142,
+    "extracted": 3980,
+    "manual": 5025
+   },
+   "ic_card": {
+    "filled": 561,
+    "corrected": 13
+   },
+   "line_color_filled": 1618,
+   "numbering_filled": 8228
+  }
+ },
+ "coverage": {
+  "parallel": {
+   "known": 10100,
+   "true": 1510
+  },
+  "seaside": {
+   "known": 10100,
+   "true": 555
+  },
+  "river": {
+   "known": 10035,
+   "true": 5249
+  },
+  "tunnel": {
+   "known": 9794,
+   "true": 858
+  },
+  "level_crossing": {
+   "known": 10100,
+   "true": 6223
+  },
+  "single_track": {
+   "known": 10045,
+   "true": 5073
+  },
+  "day_sparse": {
+   "known": 2359,
+   "true": 362
+  },
+  "fuji_view": {
+   "known": 7765,
+   "true": 27
+  },
+  "recent_opening": {
+   "known": 10100,
+   "true": 167
+  },
+  "electrified": {
+   "known": 10050,
+   "true": 7661
+  },
+  "ic_card": {
+   "known": 10100,
+   "true": 5985
+  },
+  "tram_street": {
+   "known": 788,
+   "true": 626
+  },
+  "valley_river": {
+   "known": 1975,
+   "true": 89
+  },
+  "ac_electrified": {
+   "known": 10100,
+   "true": 1037
+  },
+  "standard_gauge": {
+   "known": 10100,
+   "true": 1715
+  },
+  "third_sector": {
+   "known": 10100,
+   "true": 1276
+  },
+  "heavy_snow": {
+   "known": 10100,
+   "true": 2336
+  },
+  "numbering_letters": {
+   "known": 10100,
+   "true": 0
+  },
+  "line_color_family": {
+   "known": 10100,
+   "true": 0
+  }
+ },
+ "totalBytes": 1999652,
+ "totalGzipBytes": 320872
+}

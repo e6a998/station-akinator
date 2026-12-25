@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>区間アキネーター 全国版（β）</title>
+<link rel="stylesheet" href="style.css?v=20261225">
+</head>
+<body>
+<main id="app">
+  <section id="screen-start" class="screen">
+    <h1>区間アキネーター <span class="edition">全国版（β）</span></h1>
+    <p class="lead">よく使う駅と、そのとなりの駅（1駅間）を1つ頭の中に思い浮かべてください。</p>
+    <div class="example-box">
+      <span class="example-label">例</span>
+      <span id="example-chip" class="example-chip">新宿 ― 代々木（JR山手線）</span>
+      <button id="btn-example" type="button" class="example-next">例を切り替える</button>
+    </div>
+    <p class="note">急行などが通過する駅は飛ばしません（× 新宿―三鷹 ／ ○ 新宿―中野）。路線も1つ決めておいてください。</p>
+    <button id="btn-start" class="primary">はじめる</button>
+    <p class="note" id="start-note">全国の区間が対象のβ版です。目安は2分前後、20問前後で当てにいきます（最大30問・回答3回）。</p>
+  </section>
+
+
+  <section id="screen-question" class="screen hidden">
+    <div class="progress"><span id="q-number"></span><span id="q-candidates"></span><span id="q-guesses"></span></div>
+    <div class="progress-bar" aria-hidden="true"><span id="q-progress-fill"></span></div>
+    <div id="q-scope" class="q-scope segment"><span id="q-scope-icon" aria-hidden="true">●━━●</span><span id="q-scope-label">区間</span></div>
+    <p id="q-text"></p>
+    <p id="q-note" class="q-note hidden"></p>
+    <div id="q-answers"></div>
+    <button id="btn-undo-q" class="undo hidden">← 1問戻る</button>
+  </section>
+
+  <section id="screen-guess" class="screen hidden">
+    <div class="progress"><span id="g-number"></span><span id="g-candidates"></span><span id="g-guesses"></span></div>
+    <div class="progress-bar" aria-hidden="true"><span id="g-progress-fill"></span></div>
+    <div class="guess-card">
+      <div class="guess-track" aria-hidden="true"><span class="guess-dot"></span><span class="guess-line"></span><span class="guess-dot"></span></div>
+      <div class="guess-stations"><span id="g-station-a"></span><span id="g-station-b"></span></div>
+      <p id="g-lines" class="guess-lines"></p>
+      <p class="guess-ask">この区間ですか？</p>
+    </div>
+    <div id="g-answers">
+      <button data-fb="correct" class="primary"><span class="fb-main">正解！</span><span class="fb-sub">この2駅の区間です</span></button>
+      <button data-fb="partial"><span class="fb-main">1駅だけ合っている</span><span class="fb-sub">片方の駅名を含む</span></button>
+      <button data-fb="different"><span class="fb-main">どちらも違う</span><span class="fb-sub">2駅とも別の駅</span></button>
+    </div>
+    <button id="btn-undo-g" class="undo hidden">← 1問戻る</button>
+  </section>
+
+  <section id="screen-result" class="screen hidden">
+    <h2 id="r-title"></h2>
+    <p id="r-summary"></p>
+    <div id="r-features" class="hidden">
+      <p class="features-head">決め手になった特徴</p>
+      <div id="r-feature-tags"></div>
+    </div>
+    <div id="r-answer-input" class="hidden">
+      <label for="answer-search">正解の区間</label>
+      <input id="answer-search" type="text" placeholder="例: 横浜 武蔵小杉" autocomplete="off">
+      <div id="answer-candidates"></div>
+    </div>
+    <div id="r-attrs"></div>
+    <div id="r-actions" class="hidden">
+      <button id="btn-copy">修正提案をコピー</button>
+      <button id="btn-download">修正提案をダウンロード</button>
+      <button id="btn-form" class="hidden">修正提案をフォームで送る</button>
+    </div>
+    <button id="btn-undo-r" class="undo hidden">← 1問戻る</button>
+    <button id="btn-restart" class="primary">もう一度</button>
+  </section>
+  <p class="asof">2026年12月24日時点の情報に基づいています。</p>
+  <p class="asof">データ出典: <a href="https://ekidata.jp/">駅データ.jp</a>（加工して利用）／新幹線駅は国土数値情報（CC BY 4.0）／© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>、改変して利用）／<a href="https://ja.wikipedia.org/">Wikipedia</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>、改変して利用）／<a href="../../license.html">出典・ライセンス詳細</a></p>
+</main>
+<script src="../../app/engine.js?v=20261225"></script>
+<script src="questions.js?v=20261225"></script>
+<script src="decode.js?v=20261225"></script>
+<script>
+    // 修正提案フォームの送信先URL。未設定（空文字）の間はフォームボタン非表示。
+    // 設定例: "https://example.com/form?data={data}"（{data}にJSONがURLエンコードされて入る。
+    // {data}が無ければ ?data=... を末尾に付ける）
+    window.SEGMENT_AKINATOR_CONFIG =
+      { correctionFormUrl: "", assetVersion: "20261225" };
+  </script>
+  <script src="app.js?v=20261225"></script>
+</body>
+</html>

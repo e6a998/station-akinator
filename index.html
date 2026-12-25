@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>区間アキネーター</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: #f4f6f8; color: #1c2733;
+    display: flex; justify-content: center; padding: 24px 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 32px 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,.08);
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { line-height: 1.7; margin: 0 0 24px; }
+  .editions { display: flex; flex-direction: column; gap: 12px; }
+  a.edition {
+    display: block; text-decoration: none; color: inherit;
+    border: 1.5px solid #c4d0db; border-radius: 12px; padding: 16px 18px;
+  }
+  a.edition:hover { background: #eef4fa; }
+  a.edition .name { font-size: 19px; font-weight: 700; }
+  a.edition .desc { display: block; color: #6b7a89; font-size: 13px; margin-top: 4px; }
+  .beta { color: #8a5a00; }
+  .asof { color: #6b7a89; font-size: 12px; text-align: center; margin: 16px 0 0; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>区間アキネーター</h1>
+    <p class="lead">隣り合う2駅の区間を思い浮かべてください。質問に答えると当てにいきます。</p>
+    <div class="editions">
+      <a class="edition" href="app/">
+        <span class="name">南関東版</span>
+        <span class="desc">東京・神奈川・埼玉・千葉。1〜2分、15問前後。</span>
+      </a>
+      <a class="edition" href="national/app/">
+        <span class="name">全国版 <span class="beta">（β）</span></span>
+        <span class="desc">全国の区間が対象。2分前後、20問前後。</span>
+      </a>
+    </div>
+  </section>
+  <p class="asof">2026年12月24日時点の情報に基づいています。</p>
+  <p class="asof">データ出典: <a href="https://ekidata.jp/">駅データ.jp</a>（加工して利用）／新幹線駅は国土数値情報（CC BY 4.0）／© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>、改変して利用）／<a href="https://ja.wikipedia.org/">Wikipedia</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>、改変して利用）／<a href="license.html">出典・ライセンス詳細</a></p>
+</main>
+</body>
+</html>
