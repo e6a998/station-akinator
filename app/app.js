@@ -414,6 +414,7 @@
   var cfg = window.SEGMENT_AKINATOR_CONFIG || {};
   var correctionFormUrl = cfg.correctionFormUrl || "";
   var feedbackUrl = cfg.feedbackUrl || "";
+  var googleFormUrl = cfg.googleFormUrl || "";
   if (correctionFormUrl) $("btn-form").classList.remove("hidden");
   if (feedbackUrl) {
     $("btn-feedback").classList.remove("hidden");
@@ -421,6 +422,27 @@
     lf.href = feedbackUrl;
     lf.classList.remove("hidden");
   }
+  if (googleFormUrl) {
+    $("btn-google-form").classList.remove("hidden");
+    var lg = $("link-google-form");
+    lg.href = googleFormUrl;
+    lg.classList.remove("hidden");
+  }
+  $("btn-google-form").addEventListener("click", function () {
+    if (!googleFormUrl) return;
+    // フォーム項目が不明なためプリフィルせず、提案JSONをコピーして貼れる形にする。
+    var json = JSON.stringify(collectProposals(), null, 2);
+    var btn = $("btn-google-form");
+    var open = function () { window.open(googleFormUrl, "_blank", "noopener"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(json).then(function () {
+        btn.textContent = "提案をコピーしました。フォームに貼ってください";
+        open();
+      }).catch(open);
+    } else {
+      open();
+    }
+  });
   $("btn-feedback").addEventListener("click", function () {
     if (feedbackUrl) window.open(feedbackUrl, "_blank", "noopener");
   });
@@ -445,13 +467,13 @@
     if (url.length > 1900) {
       var btn = $("btn-form");
       var fallback = function () {
-        btn.textContent = "提案が長すぎます。コピーしてフォームに貼ってください";
-        window.prompt("コピーしてフォームの内容欄に貼ってください", body);
+        btn.textContent = "提案が長すぎます。コピーしてIssueに貼ってください";
+        window.prompt("コピーしてIssue本文に貼ってください", body);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(body).then(function () {
           btn.textContent =
-            "提案が長いためコピーしました。フォームの内容欄に貼ってください";
+            "提案が長いためコピーしました。Issue本文に貼ってください";
           window.open(correctionFormUrl.replace("{title}",
             encodeURIComponent(title)).replace("&body={data}", "")
             .replace("body={data}", ""), "_blank", "noopener");
