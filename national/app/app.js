@@ -531,6 +531,7 @@
     }
     window.open(url, "_blank", "noopener");
   });
+  $("btn-start").addEventListener("click", start);
   $("btn-restart").addEventListener("click", function () {
     show("screen-start");
   });
