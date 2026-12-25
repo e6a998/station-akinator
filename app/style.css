@@ -5,6 +5,9 @@ body {
   display: flex; justify-content: center; padding: 24px 16px;
 }
 main { width: 100%; max-width: 640px; }
+.top-link { font-size: 13px; margin: 0 0 12px; }
+.top-link a { text-decoration: none; }
+.top-link a:hover { text-decoration: underline; }
 .screen {
   background: #292929; border-radius: 16px; padding: 32px 28px;
   border: 1px solid #3a4444;
