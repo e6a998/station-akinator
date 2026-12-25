@@ -78,8 +78,11 @@
     // 修正提案フォームの送信先URL。未設定（空文字）の間はフォームボタン非表示。
     // 設定例: "https://example.com/form?data={data}"（{data}にJSONがURLエンコードされて入る。
     // {data}が無ければ ?data=... を末尾に付ける）
-    window.SEGMENT_AKINATOR_CONFIG =
-      { correctionFormUrl: "", assetVersion: "20261225" };
+    window.SEGMENT_AKINATOR_CONFIG = {
+      correctionFormUrl: "https://github.com/e6a998/station-akinator/issues/new?template=correction.md&title={title}&body={data}",
+      feedbackUrl: "https://github.com/e6a998/station-akinator/issues/new?template=feedback.md",
+      assetVersion: "20261225"
+    };
   </script>
   <script src="app.js?v=20261225"></script>
 </body>

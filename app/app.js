@@ -383,7 +383,6 @@
         line: correctSegment.line, company: correctSegment.company,
         a: correctSegment.a.name, b: correctSegment.b.name
       } : null,
-      date: new Date().toISOString(),
       proposals: proposals
     };
   }
@@ -410,39 +409,60 @@
     URL.revokeObjectURL(a.href);
   });
 
-  // 修正提案フォーム: 送信先URLが設定されているときだけボタンを出す。
-  var correctionFormUrl = (window.SEGMENT_AKINATOR_CONFIG || {})
-    .correctionFormUrl || "";
+  // 修正提案・意見: 送信先URLが設定されているときだけボタンを出す。
+  // 送信はユーザーがボタンを押し、GitHub側で内容を確認して投稿したときだけ起きる。
+  var cfg = window.SEGMENT_AKINATOR_CONFIG || {};
+  var correctionFormUrl = cfg.correctionFormUrl || "";
+  var feedbackUrl = cfg.feedbackUrl || "";
   if (correctionFormUrl) $("btn-form").classList.remove("hidden");
+  if (feedbackUrl) {
+    $("btn-feedback").classList.remove("hidden");
+    var lf = $("link-feedback");
+    lf.href = feedbackUrl;
+    lf.classList.remove("hidden");
+  }
+  $("btn-feedback").addEventListener("click", function () {
+    if (feedbackUrl) window.open(feedbackUrl, "_blank", "noopener");
+  });
   $("btn-form").addEventListener("click", function () {
     if (!correctionFormUrl) return;
-    var json = JSON.stringify(collectProposals());
-    var data = encodeURIComponent(json);
-    var url = correctionFormUrl.indexOf("{data}") >= 0
-      ? correctionFormUrl.replace("{data}", data)
-      : correctionFormUrl +
-        (correctionFormUrl.indexOf("?") >= 0 ? "&" : "?") + "data=" + data;
+    var payload = collectProposals();
+    var json = JSON.stringify(payload, null, 2);
+    var body = "## 修正提案\n\n```json\n" + json + "\n```\n";
+    var seg = payload.segment;
+    var title = "[修正提案] " + (seg
+      ? seg.line + " " + seg.a + "―" + seg.b : "区間不明");
+    var url = correctionFormUrl
+      .replace("{title}", encodeURIComponent(title))
+      .replace("{data}", encodeURIComponent(body));
+    if (url.indexOf("{data}") >= 0 || correctionFormUrl.indexOf("{data}") < 0) {
+      url = correctionFormUrl +
+        (correctionFormUrl.indexOf("?") >= 0 ? "&" : "?") +
+        "data=" + encodeURIComponent(body);
+    }
     // 事前入力URLは長すぎると切れたり弾かれたりするので、一定長を超えたら
-    // 自動遷移せず、コピーしてフォームに貼る形へ誘導する。
+    // 自動遷移せず、コピーしてIssue本文に貼る形へ誘導する。
     if (url.length > 1900) {
       var btn = $("btn-form");
+      var fallback = function () {
+        btn.textContent = "提案が長すぎます。コピーしてIssueに貼ってください";
+        window.prompt("コピーしてIssue本文に貼ってください", body);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(json).then(function () {
+        navigator.clipboard.writeText(body).then(function () {
           btn.textContent =
-            "提案が長いためコピーしました。フォームに貼ってください";
-        }).catch(function () {
-          btn.textContent = "提案が長すぎます。コピーしてフォームに貼ってください";
-          window.prompt("コピーしてフォームに貼ってください", json);
-        });
+            "提案が長いためコピーしました。Issue本文に貼ってください";
+          window.open(correctionFormUrl.replace("{title}",
+            encodeURIComponent(title)).replace("&body={data}", "")
+            .replace("body={data}", ""), "_blank", "noopener");
+        }).catch(fallback);
       } else {
-        btn.textContent = "提案が長すぎます。コピーしてフォームに貼ってください";
-        window.prompt("コピーしてフォームに貼ってください", json);
+        fallback();
       }
       return;
     }
     window.open(url, "_blank", "noopener");
   });
-
   $("btn-start").addEventListener("click", start);
   $("btn-restart").addEventListener("click", start);
 })();
