@@ -15,7 +15,7 @@ h2 { font-size: 24px; margin: 0 0 8px; }
 .lead { line-height: 1.7; margin: 0 0 24px; }
 .note { color: #b8c4c4; font-size: 13px; margin-top: 16px; }
 button {
-  font: inherit; cursor: pointer; border: 1px solid #3a4444; background: #292929;
+  font: inherit; color: inherit; cursor: pointer; border: 1px solid #3a4444; background: #292929;
   border-radius: 10px; padding: 12px 18px; margin: 4px;
 }
 button:hover { background: #333333; }
@@ -30,7 +30,7 @@ button.primary:hover { background: #5eead4; }
 .q-note { color: #b8c4c4; font-size: 13px; margin: 0 0 24px; }
 .asof { color: #b8c4c4; font-size: 12px; text-align: center; margin: 16px 0 0; }
 #q-answers, #g-answers { display: flex; flex-wrap: wrap; gap: 4px; }
-#q-answers button, #g-answers button { flex: 1 1 auto; padding: 14px 10px; }
+#q-answers button, #g-answers button { flex: 1 1 auto; padding: 14px 4px; font-size: 14px; white-space: nowrap; }
 #r-summary { color: #c4d0d0; margin: 0 0 20px; }
 #r-answer-input { margin-bottom: 20px; }
 #r-answer-input label { display: block; font-size: 13px; color: #b8c4c4; margin-bottom: 6px; }
@@ -74,7 +74,7 @@ button.undo:hover { background: none; color: #c4d0d0; text-decoration: underline
 .example-chip { font-weight: 600; }
 button.example-next {
   border: none; background: none; color: #2dd4bf; font-size: 13px;
-  padding: 4px 2px; margin: 0 0 0 auto;
+  padding: 10px 6px; margin: 0 0 0 auto;
 }
 button.example-next:hover { background: none; text-decoration: underline; }
 
@@ -101,7 +101,7 @@ button.example-next:hover { background: none; text-decoration: underline; }
 }
 
 #q-answers.is-binary { display: grid; grid-template-columns: 1fr; gap: 6px; }
-@media (min-width: 480px) {
+@media (min-width: 600px) {
   #q-answers.is-binary { grid-template-columns: repeat(5, 1fr); }
 }
 #q-answers.is-station {
