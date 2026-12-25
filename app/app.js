@@ -445,13 +445,13 @@
     if (url.length > 1900) {
       var btn = $("btn-form");
       var fallback = function () {
-        btn.textContent = "提案が長すぎます。コピーしてIssueに貼ってください";
-        window.prompt("コピーしてIssue本文に貼ってください", body);
+        btn.textContent = "提案が長すぎます。コピーしてフォームに貼ってください";
+        window.prompt("コピーしてフォームの内容欄に貼ってください", body);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(body).then(function () {
           btn.textContent =
-            "提案が長いためコピーしました。Issue本文に貼ってください";
+            "提案が長いためコピーしました。フォームの内容欄に貼ってください";
           window.open(correctionFormUrl.replace("{title}",
             encodeURIComponent(title)).replace("&body={data}", "")
             .replace("body={data}", ""), "_blank", "noopener");
