@@ -4,15 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>区間アキネーター 全国版（β）</title>
-<meta name="description" content="全国の隣り合う2駅の区間を当てます。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="区間アキネーター 全国版（β）">
-<meta property="og:description" content="全国の隣り合う2駅の区間を当てます。">
-<meta property="og:url" content="https://e6a998.github.io/station-akinator/national/app/">
-<meta property="og:image" content="https://e6a998.github.io/banner.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2dd4bf">
-<link rel="stylesheet" href="style.css?v=20261225c">
+<link rel="stylesheet" href="style.css?v=20261225">
 </head>
 <body>
 <main id="app">
@@ -73,11 +65,15 @@
     <div id="r-actions" class="hidden">
       <button id="btn-copy">修正提案をコピー</button>
       <button id="btn-download">修正提案をダウンロード</button>
-      <button id="btn-form" class="hidden">修正提案をフォームで送る</button>
+      <button id="btn-form" class="hidden">修正提案をGitHub Issueで送る</button>
+      <button id="btn-google-form" class="hidden">修正提案・意見をGoogleフォームで送る（アカウント不要）</button>
+      <button id="btn-feedback" class="hidden">意見・感想をGitHub Issueで送る</button>
     </div>
+    <p class="note">運営者は個人情報を取得・保存しません。配信事業者（GitHub）がセキュリティ目的でIP等を記録する場合があります。Googleフォームはメールアドレスを収集しません（送信内容はGoogleが処理します）。修正提案はコピーしてフォームに貼れます。GitHub Issueで送るとアカウント名と内容が公開されます。</p>
     <button id="btn-undo-r" class="undo hidden">← 1問戻る</button>
     <button id="btn-restart" class="primary">もう一度</button>
   </section>
+  <p class="asof"><a id="link-google-form" class="hidden" target="_blank" rel="noopener">修正提案・意見を送る（Googleフォーム・アカウント不要）</a>／<a id="link-feedback" class="hidden" target="_blank" rel="noopener">意見・感想を送る（GitHub・公開）</a></p>
   <p class="asof">2026年12月24日時点の情報に基づいています。</p>
   <p class="asof">データ出典: <a href="https://ekidata.jp/">駅データ.jp</a>（加工して利用）／新幹線駅は国土数値情報（CC BY 4.0）／© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>、改変して利用）／<a href="https://ja.wikipedia.org/">Wikipedia</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>、改変して利用）／<a href="../../license.html">出典・ライセンス詳細</a></p>
 </main>
@@ -85,12 +81,12 @@
 <script src="questions.js?v=20261225"></script>
 <script src="decode.js?v=20261225"></script>
 <script>
-    // 修正提案フォームの送信先URL。未設定（空文字）の間はフォームボタン非表示。
-    // 設定例: "https://example.com/form?data={data}"（{data}にJSONがURLエンコードされて入る。
-    // {data}が無ければ ?data=... を末尾に付ける）
+    // 修正提案・意見の送信先（Googleフォーム／GitHub Issue）。未設定（空文字）の間はボタン非表示。
+    // {data}にIssue本文（修正提案JSON入り、URLエンコード済み）、{title}にタイトルが入る。
     window.SEGMENT_AKINATOR_CONFIG = {
-      correctionFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd225Hn0G_iOXOjtlCyb2ZLATe9IZXOYI5uDctHxQtcWGBZnA/viewform?usp=pp_url&entry.1016907979=%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BF%AE%E6%AD%A3%E6%8F%90%E6%A1%88&entry.719223744={title}&entry.1916111887={data}",
-      feedbackUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd225Hn0G_iOXOjtlCyb2ZLATe9IZXOYI5uDctHxQtcWGBZnA/viewform?usp=pp_url&entry.1016907979=%E3%81%94%E6%84%8F%E8%A6%8B%E3%83%BB%E3%81%9D%E3%81%AE%E4%BB%96",
+      correctionFormUrl: "https://github.com/e6a998/station-akinator/issues/new?template=correction.md&title={title}&body={data}",
+      googleFormUrl: "https://forms.gle/NwPpjitygWvW3ozY8",
+      feedbackUrl: "https://github.com/e6a998/station-akinator/issues/new?template=feedback.md",
       assetVersion: "20261225"
     };
   </script>

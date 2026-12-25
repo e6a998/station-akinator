@@ -4,43 +4,43 @@
    "region": "北海道・東北",
    "slug": "hokkaido-tohoku",
    "segments": 1448,
-   "bytes": 305479,
-   "gzipBytes": 47256
+   "bytes": 311909,
+   "gzipBytes": 47378
   },
   {
    "region": "関東",
    "slug": "kanto",
    "segments": 2440,
-   "bytes": 453290,
-   "gzipBytes": 74470
+   "bytes": 454709,
+   "gzipBytes": 74561
   },
   {
    "region": "中部",
    "slug": "chubu",
    "segments": 1896,
-   "bytes": 374137,
-   "gzipBytes": 61104
+   "bytes": 379722,
+   "gzipBytes": 61415
   },
   {
    "region": "近畿",
    "slug": "kinki",
    "segments": 1812,
-   "bytes": 358166,
-   "gzipBytes": 60130
+   "bytes": 366231,
+   "gzipBytes": 60571
   },
   {
    "region": "中国・四国",
    "slug": "chugoku-shikoku",
    "segments": 1416,
-   "bytes": 283882,
-   "gzipBytes": 42010
+   "bytes": 288919,
+   "gzipBytes": 42178
   },
   {
    "region": "九州・沖縄",
    "slug": "kyushu-okinawa",
    "segments": 1123,
-   "bytes": 224698,
-   "gzipBytes": 35902
+   "bytes": 229491,
+   "gzipBytes": 36031
   }
  ],
  "totalSegments": 10100,
@@ -80,7 +80,7 @@
    },
    "seaside": {
     "whitelist_segments": 490,
-    "boundary_ambiguity": 214,
+    "boundary_ambiguity": 211,
     "coastline_cache": true
    },
    "stopping": {
@@ -93,7 +93,11 @@
     "corrected": 13
    },
    "line_color_filled": 1618,
-   "numbering_filled": 8228
+   "numbering_filled": 8228,
+   "max_cars_day": {
+    "max_cars": 7991,
+    "day_sparse": 5447
+   }
   }
  },
  "coverage": {
@@ -122,8 +126,8 @@
    "true": 5073
   },
   "day_sparse": {
-   "known": 2359,
-   "true": 362
+   "known": 7806,
+   "true": 4156
   },
   "fuji_view": {
    "known": 7765,
@@ -174,6 +178,6 @@
    "true": 0
   }
  },
- "totalBytes": 1999652,
- "totalGzipBytes": 320872
+ "totalBytes": 2030981,
+ "totalGzipBytes": 322134
 }

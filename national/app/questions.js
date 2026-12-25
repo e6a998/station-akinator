@@ -33,7 +33,10 @@
     "parallel", "seaside", "river", "tunnel", "level_crossing",
     "single_track", "day_sparse", "dist_very_short", "topo_overlap",
     "topo_near_terminus", "tram_street", "dist_very_long",
-    "near_school", "near_civic", "near_hospital", "near_landmark", "secluded", "valley_river",
+    "near_school", "near_civic", "near_hospital", "near_landmark", "secluded",
+    // valley_river（川や谷に沿う）は全国版では出題しない:
+    // 市街地の川沿いと渓谷の境界が主観的で、非関東は判定データも
+    // 無いため（2026-12-25判断）。南関東版では現行維持。
     "near_office", "near_entertainment", "near_tourist",
     "transfer", "same_company_transfer", "other_company_transfer",
     "underground", "terminus", "fastest_stop", "express_stop", "passing",
