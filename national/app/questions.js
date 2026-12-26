@@ -18,7 +18,7 @@
         var q = Object.assign({}, byId[id]);
         q.note = "東武・西武・京成・京王・小田急・東急・京急・相鉄・" +
           "東京メトロ・名鉄・近鉄・南海・京阪・阪急・阪神・西鉄・" +
-          "Osaka Metro（東京メトロ・Osaka Metroを含む）";
+          "Osaka Metro";
         return q;
       }
       // win_animal_name はエンジン側の拡張リスト（架空生物含む）をそのまま使う

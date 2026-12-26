@@ -255,7 +255,7 @@
       answer: function (s) { return s.dist_km == null ? null : s.dist_km >= 5; } },
     // 周囲施設・秘境感（OSMの施設・建物密度から推定。判明分のみ値を持ち、
     // 推定の割れやすさを defaultAmbiguity で受ける）
-    { id: "near_school", text: "その2駅のうち、学校や大学がすぐ近くにある駅はありますか？", answerLabels: LABELS_STATION, note: "駅から徒歩数分ほどの範囲です", type: "station", tier: "A", hardness: 2, family: "surroundings", defaultAmbiguity: 0.3,
+    { id: "near_school", text: "その2駅のうち、学校や大学がすぐ近くにある駅はありますか？", answerLabels: LABELS_STATION, note: "駅から徒歩数分ほど。幼稚園は除きます", type: "station", tier: "A", hardness: 2, family: "surroundings", defaultAmbiguity: 0.3,
       answer: function (s) { return stationCount(s, function (x) { return x.near_school; }); } },
     { id: "near_civic", text: "その2駅のうち、市役所・県庁がすぐ近くにある駅はありますか？", answerLabels: LABELS_STATION, note: "区役所・役場も含みます。駅から徒歩10分ほどの範囲です", type: "station", tier: "A", hardness: 2, family: "surroundings", defaultAmbiguity: 0.3,
       answer: function (s) { return stationCount(s, function (x) { return x.near_civic; }); } },
@@ -357,7 +357,7 @@
     // 事業者カテゴリ（ラベル寄り: 序盤のみ・1回まで）
     { id: "cat_jr", text: "JRの区間ですか？", type: "line", tier: "A", hardness: 1, family: "category", labelish: true,
       answer: function (s) { return s.category === "JR"; } },
-    { id: "cat_major", text: "大手私鉄の区間ですか？", note: "東武・西武・京成・京王・小田急・東急・京急・相鉄・東京メトロ（東京メトロを含む）", type: "line", tier: "A", hardness: 1, family: "category", labelish: true,
+    { id: "cat_major", text: "大手私鉄の区間ですか？", note: "東武・西武・京成・京王・小田急・東急・京急・相鉄・東京メトロ", type: "line", tier: "A", hardness: 1, family: "category", labelish: true,
       answer: function (s) { return s.category === "大手私鉄"; } },
     { id: "cat_public", text: "公営鉄道の区間ですか？", note: "都営・市営など", type: "line", tier: "A", hardness: 1, family: "category", labelish: true,
       answer: function (s) { return s.category === "公営"; } },
@@ -461,7 +461,7 @@
             s.tunnel === null || s.tunnel === undefined) return null;
         return !!(s.single_track && s.tunnel);
       } },
-    { id: "win_recent_opening", text: "この区間には、ここ10年以内に開業した駅や路線が含まれますか？", note: "2016年以降の新線・延伸・新駅設置が対象です", type: "segment", tier: "A", hardness: 2, family: "winning", winning: true,
+    { id: "win_recent_opening", text: "この区間には、2016年以降に開業した駅や路線が含まれますか？", note: "新線・延伸・新駅設置が対象です", type: "segment", tier: "A", hardness: 2, family: "winning", winning: true,
       answer: function (s) {
         return s.recent_opening === undefined ? null : s.recent_opening;
       } }
