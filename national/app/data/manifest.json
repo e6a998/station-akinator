@@ -25,15 +25,15 @@
    "region": "近畿",
    "slug": "kinki",
    "segments": 1812,
-   "bytes": 366231,
-   "gzipBytes": 60571
+   "bytes": 366729,
+   "gzipBytes": 60587
   },
   {
    "region": "中国・四国",
    "slug": "chugoku-shikoku",
    "segments": 1416,
-   "bytes": 288919,
-   "gzipBytes": 42178
+   "bytes": 288925,
+   "gzipBytes": 42180
   },
   {
    "region": "九州・沖縄",
@@ -80,7 +80,7 @@
    },
    "seaside": {
     "whitelist_segments": 490,
-    "boundary_ambiguity": 211,
+    "boundary_ambiguity": 214,
     "coastline_cache": true
    },
    "stopping": {
@@ -178,6 +178,6 @@
    "true": 0
   }
  },
- "totalBytes": 2030981,
- "totalGzipBytes": 322134
+ "totalBytes": 2031485,
+ "totalGzipBytes": 322152
 }
