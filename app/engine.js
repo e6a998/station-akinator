@@ -298,21 +298,21 @@
       answer: function (s) { return stationCount(s, function (x) { return x.express_stop; }); } },
     { id: "passing", text: "その2駅を、その路線の定期旅客列車が通過することはありますか？", answerLabels: LABELS_STATION, note: "貨物列車・回送列車は除きます", type: "station", tier: "B", hardness: 2, family: "stopping",
       answer: function (s) { return stationCount(s, function (x) { return x.passing; }); } },
-    { id: "direct_ikebukuro", text: "その区間から、その路線を使って池袋まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「東池袋」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_ikebukuro", text: "その区間から、その路線を使って池袋駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "池袋"); } },
-    { id: "direct_shinjuku", text: "その区間から、その路線を使って新宿まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「西武新宿」も含みます。「新宿三丁目」「新宿西口」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_shinjuku", text: "その区間から、その路線を使って新宿駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「西武新宿」も含みます。「新宿三丁目」「新宿西口」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "新宿"); } },
-    { id: "direct_tokyo", text: "その区間から、その路線を使って東京まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「大手町」「二重橋前」「有楽町」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_tokyo", text: "その区間から、その路線を使って東京駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "東京"); } },
-    { id: "direct_yokohama", text: "その区間から、その路線を使って横浜まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「新横浜」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_yokohama", text: "その区間から、その路線を使って横浜駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "横浜"); } },
-    { id: "direct_omiya", text: "その区間から、その路線を使って大宮まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「さいたま新都心」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_omiya", text: "その区間から、その路線を使って大宮駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "大宮"); } },
-    { id: "direct_chiba", text: "その区間から、その路線を使って千葉まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「京成千葉」も含みます。「千葉みなと」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_chiba", text: "その区間から、その路線を使って千葉駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「京成千葉」も含みます", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "千葉"); } },
-    { id: "direct_haneda", text: "その区間から、その路線を使って羽田空港まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「羽田空港第1・第2ターミナル」「羽田空港第3ターミナル」も含みます。「天空橋」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_haneda", text: "その区間から、その路線を使って羽田空港駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「羽田空港第1・第2ターミナル」「羽田空港第3ターミナル」も含みます", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "羽田空港"); } },
-    { id: "direct_narita", text: "その区間から、その路線を使って成田空港まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「空港第2ビル」も含みます。「東成田」「京成成田」は含みません", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
+    { id: "direct_narita", text: "その区間から、その路線を使って成田空港駅まで乗り換えなしで行けますか？", note: "平日の定期列車のみ。「空港第2ビル」も含みます", type: "segment", scope: "line", tier: "B", hardness: 2, family: "direct",
       answer: function (s) { return lineDirect(s, "成田空港"); } },
     { id: "name_len4", text: "その2駅のうち、駅名が4文字以上の駅はありますか？", answerLabels: LABELS_STATION, type: "station", tier: "S", hardness: 1, family: "name",
       answer: function (s) { return stationCount(s, function (x) { return x.name_len >= 4; }); } },
@@ -416,7 +416,7 @@
     { id: "ac_electrified", text: "交流電化の区間ですか？", note: "架線が交流の区間です。直流電化・非電化は「いいえ」です", type: "line", tier: "S", hardness: 3, family: "electrified", nationalOnly: true,
       unlock: [{ id: "electrified", value: true, threshold: 0.5 }],
       answer: function (s) { return s.ac_electrified === undefined ? null : s.ac_electrified; } },
-    { id: "standard_gauge", text: "線路の幅がJR在来線より広い「標準軌」ですか？", note: "新幹線・近鉄・阪急・阪神・京急・京成・一部の地下鉄などが標準軌です。モノレール・新交通は「いいえ」です", type: "line", tier: "S", hardness: 3, family: "gauge",
+    { id: "standard_gauge", text: "線路の幅が標準軌（1,435mm）ですか？", note: "新幹線・近鉄・阪急・阪神・京急・京成・一部の地下鉄などが標準軌です。モノレール・新交通は「いいえ」です", type: "line", tier: "S", hardness: 3, family: "gauge",
       answer: function (s) { return s.standard_gauge === undefined ? null : s.standard_gauge; } },
     { id: "cat_third_sector", text: "第三セクターの路線ですか？", note: "自治体などが出資する鉄道会社です", type: "line", tier: "A", hardness: 2, family: "category", labelish: true,
       answer: function (s) { return s.third_sector === undefined ? null : s.third_sector; } },
@@ -538,6 +538,18 @@
     dist_long: [2.5, 0.4], dist_short: [0.8, 0.25],
     dist_very_long: [5.0, 0.6], dist_very_short: [0.5, 0.12]
   };
+  var DIRECT_NEAR_AMBIGUITY = {
+    "東京メトロ有楽町線": { direct_ikebukuro: 0.3, direct_tokyo: 0.3 },
+    "東京メトロ千代田線": { direct_tokyo: 0.3 },
+    "東京メトロ半蔵門線": { direct_tokyo: 0.3 },
+    "東京メトロ東西線": { direct_tokyo: 0.3 },
+    "都営三田線": { direct_tokyo: 0.3 },
+    "東京メトロ日比谷線": { direct_tokyo: 0.3 },
+    "西武有楽町線": { direct_tokyo: 0.3 },
+    "東武東上線": { direct_tokyo: 0.3 },
+    "JR京葉線": { direct_chiba: 0.3 },
+    "芝山鉄道線": { direct_narita: 0.3 }
+  };
   function ruleAmbiguity(seg, questionId, question) {
     var base = question && typeof question.defaultAmbiguity === "number"
       ? question.defaultAmbiguity : 0;
@@ -567,6 +579,23 @@
     }
     if (seg.topo_overlap && SYSTEM_DEPENDENT_QIDS[questionId]) {
       base = Math.max(base, 0.3);
+    }
+    // 1,372mm（馬車軌）: 標準軌ではないが「JR在来線より広い」ため
+    // 誤って「はい」と答えられやすい。注釈には書かず曖昧さで受ける
+    // （2026-12-26 Gemini意見書）。
+    if (questionId === "standard_gauge" &&
+        (seg.company === "京王電鉄" ||
+         seg.line === "都営新宿線" || seg.line === "東急世田谷線" ||
+         seg.line === "東京さくらトラム（都電荒川線）" ||
+         (seg.line || "").indexOf("函館市電") === 0)) {
+      base = Math.max(base, 0.3);
+    }
+    // 直通先の近接別駅（東池袋・大手町・有楽町・千葉みなと・東成田等）
+    // まで行けるが目的地駅には行かない路線。注釈の「含みません」
+    // 列挙はやめ、曖昧さで受ける（2026-12-26 Gemini意見書）。
+    var nearDirect = DIRECT_NEAR_AMBIGUITY[seg.line];
+    if (nearDirect && nearDirect[questionId]) {
+      base = Math.max(base, nearDirect[questionId]);
     }
     var spatialBase = SPATIAL_BASE_AMBIGUITY[questionId];
     if (spatialBase && seg.spatial_estimated &&

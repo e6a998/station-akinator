@@ -4,43 +4,43 @@
    "region": "北海道・東北",
    "slug": "hokkaido-tohoku",
    "segments": 1448,
-   "bytes": 311909,
-   "gzipBytes": 47378
+   "bytes": 311991,
+   "gzipBytes": 47390
   },
   {
    "region": "関東",
    "slug": "kanto",
    "segments": 2440,
-   "bytes": 454709,
-   "gzipBytes": 74561
+   "bytes": 454680,
+   "gzipBytes": 74551
   },
   {
    "region": "中部",
    "slug": "chubu",
    "segments": 1896,
-   "bytes": 379722,
-   "gzipBytes": 61415
+   "bytes": 379660,
+   "gzipBytes": 61430
   },
   {
    "region": "近畿",
    "slug": "kinki",
    "segments": 1812,
-   "bytes": 366729,
-   "gzipBytes": 60587
+   "bytes": 365526,
+   "gzipBytes": 60517
   },
   {
    "region": "中国・四国",
    "slug": "chugoku-shikoku",
    "segments": 1416,
-   "bytes": 288925,
-   "gzipBytes": 42180
+   "bytes": 288830,
+   "gzipBytes": 42148
   },
   {
    "region": "九州・沖縄",
    "slug": "kyushu-okinawa",
    "segments": 1123,
-   "bytes": 229491,
-   "gzipBytes": 36031
+   "bytes": 229904,
+   "gzipBytes": 36064
   }
  ],
  "totalSegments": 10100,
@@ -178,6 +178,6 @@
    "true": 0
   }
  },
- "totalBytes": 2031485,
- "totalGzipBytes": 322152
+ "totalBytes": 2030591,
+ "totalGzipBytes": 322100
 }
